@@ -1,0 +1,136 @@
+<%@page import="util.HtmlUtil"%>
+<%@page import="beans.Escuela"%>
+<%@page import="beans.Facultad"%>
+<%@page import="java.util.List"%>
+<%@page pageEncoding="UTF-8"%>
+
+<%
+    Escuela escuela
+            = (Escuela) request.getAttribute("escuela");
+
+    List<Facultad> facultades
+            = (List<Facultad>) request.getAttribute("facultades");
+
+    String mensaje = (String) request.getAttribute("mensaje");
+
+    String id = "";
+    String nombre = "";
+    String sigla = "";
+    String idFacultad = "";
+
+    if ("POST".equals(request.getMethod())) {
+
+        id = request.getParameter("id");
+        nombre = request.getParameter("nombreEscuela");
+        sigla = request.getParameter("sigla");
+        idFacultad = request.getParameter("idFacultad");
+
+    } else if (escuela != null) {
+
+        id = String.valueOf(escuela.getIdEscuela());
+        nombre = escuela.getNombreEscuela();
+        sigla = escuela.getSigla();
+        idFacultad = String.valueOf(escuela.getIdFacultad());
+
+    }
+%>
+
+<% if (mensaje != null) {%>
+
+<p class="mensaje-error">
+    <%= HtmlUtil.escapar(mensaje)%>
+</p>
+
+<% }%>
+
+<div class="panel">
+
+    <form action="${pageContext.request.contextPath}/EscuelaServlet"
+          method="POST">
+
+        <input type="hidden" name="opcion"
+               value="<%= actualizar ? 7 : 6%>">
+
+        <% if (actualizar) {%>
+
+        <input type="hidden" name="id"
+               value="<%= HtmlUtil.escapar(id)%>">
+
+        <% }%>
+
+        <div class="formulario-grid">
+
+            <div class="campo">
+
+                <label for="nombreEscuela">Nombre de escuela</label>
+
+                <input type="text"
+                       name="nombreEscuela"
+                       id="nombreEscuela"
+                       value="<%= HtmlUtil.escapar(nombre)%>"
+                       maxlength="100" required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="sigla">Sigla</label>
+
+                <input type="text"
+                       name="sigla"
+                       id="sigla"
+                       value="<%= HtmlUtil.escapar(sigla)%>"
+                       maxlength="20" required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="idFacultad">Facultad</label>
+
+                <select name="idFacultad" id="idFacultad" required>
+
+                    <option value="">Seleccione una facultad</option>
+
+                    <% if (facultades != null) {
+
+                            for (Facultad f : facultades) {%>
+
+                    <option value="<%= f.getIdFacultad()%>"
+                            <%= String.valueOf(f.getIdFacultad()).equals(idFacultad)
+                                        ? "selected" : ""%>>
+
+                        <%= HtmlUtil.escapar(f.getNombreFacultad())%>
+
+                    </option>
+
+                    <% }
+
+                            }%>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="acciones">
+
+            <button type="submit" class="btn">
+
+                <%= actualizar
+                        ? "Actualizar escuela"
+                        : "Guardar escuela"%>
+
+            </button>
+
+            <a class="btn-secundario"
+               href="${pageContext.request.contextPath}/EscuelaServlet?opcion=1">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

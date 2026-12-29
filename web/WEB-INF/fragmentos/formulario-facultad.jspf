@@ -1,0 +1,104 @@
+<%@page import="util.HtmlUtil"%>
+<%@page import="beans.Facultad"%>
+<%@page pageEncoding="UTF-8"%>
+
+<%
+    Facultad facultad
+            = (Facultad) request.getAttribute("facultad");
+
+    String mensaje = (String) request.getAttribute("mensaje");
+
+    String id = "";
+    String nombre = "";
+    String sigla = "";
+
+    if ("POST".equals(request.getMethod())) {
+
+        id = request.getParameter("id");
+        nombre = request.getParameter("nombreFacultad");
+        sigla = request.getParameter("sigla");
+
+    } else if (facultad != null) {
+
+        id = String.valueOf(facultad.getIdFacultad());
+        nombre = facultad.getNombreFacultad();
+        sigla = facultad.getSigla();
+
+    }
+%>
+
+<% if (mensaje != null) {%>
+
+<p class="mensaje-error">
+    <%= HtmlUtil.escapar(mensaje)%>
+</p>
+
+<% }%>
+
+<div class="panel">
+
+    <form action="${pageContext.request.contextPath}/FacultadServlet"
+          method="POST">
+
+        <input type="hidden" name="opcion"
+               value="<%= actualizar ? 7 : 6%>">
+
+        <% if (actualizar) {%>
+
+        <input type="hidden" name="id"
+               value="<%= HtmlUtil.escapar(id)%>">
+
+        <% }%>
+
+        <div class="formulario-grid">
+
+            <div class="campo">
+
+                <label for="nombreFacultad">
+                    Nombre de facultad
+                </label>
+
+                <input type="text"
+                       name="nombreFacultad"
+                       id="nombreFacultad"
+                       value="<%= HtmlUtil.escapar(nombre)%>"
+                       maxlength="100"
+                       required>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="sigla">Sigla</label>
+
+                <input type="text"
+                       name="sigla"
+                       id="sigla"
+                       value="<%= HtmlUtil.escapar(sigla)%>"
+                       maxlength="20"
+                       required>
+
+            </div>
+
+        </div>
+
+        <div class="acciones">
+
+            <button type="submit" class="btn">
+
+                <%= actualizar
+                        ? "Actualizar facultad"
+                        : "Guardar facultad"%>
+
+            </button>
+
+            <a class="btn-secundario"
+               href="${pageContext.request.contextPath}/FacultadServlet?opcion=1">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>

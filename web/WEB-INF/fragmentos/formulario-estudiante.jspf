@@ -1,0 +1,332 @@
+<%@page import="util.HtmlUtil"%>
+<%@page import="beans.Facultad"%>
+<%@page import="beans.Escuela"%>
+<%@page import="beans.EstudianteVista"%>
+<%@page import="java.util.List"%>
+<%@page pageEncoding="UTF-8"%>
+
+<%
+    List<Facultad> facultades
+            = (List<Facultad>) request.getAttribute("facultades");
+
+    List<Escuela> escuelas
+            = (List<Escuela>) request.getAttribute("escuelas");
+
+    EstudianteVista estudiante
+            = (EstudianteVista) request.getAttribute("estudiante");
+
+    String mensaje = (String) request.getAttribute("mensaje");
+
+    String id = "";
+    String codigo = "";
+    String dni = "";
+    String nombre = "";
+    String apellidoPa = "";
+    String apellidoMa = "";
+    String fechaNac = "";
+    String idFacultad = "";
+    String idEscuela = "";
+
+    // Recuperar datos enviados si ocurrió un error al guardar
+    if ("POST".equals(request.getMethod())) {
+
+        id = request.getParameter("id");
+        codigo = request.getParameter("codigo");
+        dni = request.getParameter("dni");
+        nombre = request.getParameter("nombreEstudiante");
+        apellidoPa = request.getParameter("apellidoPa");
+        apellidoMa = request.getParameter("apellidoMa");
+        fechaNac = request.getParameter("fechaNac");
+        idFacultad = request.getParameter("idFacultad");
+        idEscuela = request.getParameter("idEscuela");
+
+    } else if (estudiante != null) {
+
+        // Recuperar datos de un estudiante existente
+        id = String.valueOf(estudiante.getIdEstudiante());
+        codigo = estudiante.getCodigo();
+        dni = estudiante.getDni();
+        nombre = estudiante.getNombreEstudiante();
+        apellidoPa = estudiante.getApellidoPa();
+        apellidoMa = estudiante.getApellidoMa();
+        fechaNac = estudiante.getFechaNac().toString();
+        idFacultad = String.valueOf(estudiante.getIdFacultad());
+        idEscuela = String.valueOf(estudiante.getIdEscuela());
+    }
+%>
+
+<% if (mensaje != null) {%>
+
+<p class="mensaje-error">
+    <%= HtmlUtil.escapar(mensaje)%>
+</p>
+
+<% } %>
+
+
+
+<%
+    boolean tieneFotoTemporal
+            = session.getAttribute("fotoTemporal") != null;
+
+    boolean tieneFotoRegistrada
+            = estudiante != null
+            && estudiante.getFoto() != null;
+%>
+
+<div class="panel">
+
+    <h3>Fotografía del estudiante</h3>
+
+    <form id="formFoto"
+          action="<%= request.getContextPath()%>/FotoServlet"
+          method="POST"
+          enctype="multipart/form-data">
+
+        <div class="contenedor-foto">
+
+            <div class="vista-foto">
+
+                <% if (tieneFotoTemporal) {%>
+
+                <img id="imagenEstudiante"
+                     src="<%= request.getContextPath()%>/FotoServlet?opcion=temporal"
+                     alt="Fotografía temporal">
+
+                <% } else if (tieneFotoRegistrada) {%>
+
+                <img id="imagenEstudiante"
+                     src="<%= request.getContextPath()%>/FotoServlet?opcion=estudiante&id=<%= estudiante.getIdEstudiante()%>"
+                     alt="Fotografía del estudiante">
+
+                <% } else { %>
+
+                <img id="imagenEstudiante"
+                     alt="Fotografía del estudiante"
+                     hidden>
+
+                <% }%>
+
+                <span id="sinFoto"
+                      <%= tieneFotoTemporal || tieneFotoRegistrada
+                              ? "hidden" : ""%>>
+
+                    Sin fotografía
+
+                </span>
+
+            </div>
+
+            <div class="controles-foto">
+
+                <label for="foto">
+                    Seleccionar fotografía
+                </label>
+
+                <input type="file"
+                       name="foto"
+                       id="foto"
+                       accept="image/jpeg,image/png"
+                       required>
+
+                <small>
+                    Formatos JPG y PNG. Máximo 2 MB.
+                </small>
+
+                <button type="submit"
+                        id="btnSubirFoto"
+                        class="btn">
+
+                    Subir fotografía
+
+                </button>
+
+                <span id="mensajeFoto"
+                      aria-live="polite"></span>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<div class="panel">
+
+    <form action="${pageContext.request.contextPath}/EstudianteServlet"
+          method="POST">
+
+        <input type="hidden" name="opcion"
+               value="<%= actualizar ? 7 : 6%>">
+
+        <% if (actualizar) {%>
+
+        <input type="hidden" name="id"
+               value="<%= HtmlUtil.escapar(id)%>">
+
+        <% }%>
+
+        <div class="formulario-grid">
+
+            <div class="campo">
+                <label for="codigo">Código académico</label>
+
+                <input type="text" name="codigo" id="codigo"
+                       value="<%= HtmlUtil.escapar(codigo)%>"
+                       maxlength="20" required>
+            </div>
+
+            <div class="campo">
+                <label for="dni">DNI</label>
+
+                <input type="text" name="dni" id="dni"
+                       value="<%= HtmlUtil.escapar(dni)%>"
+                       maxlength="8" pattern="[0-9]{8}"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="nombreEstudiante">Nombres</label>
+
+                <input type="text" name="nombreEstudiante"
+                       id="nombreEstudiante"
+                       value="<%= HtmlUtil.escapar(nombre)%>"
+                       maxlength="100" required>
+            </div>
+
+            <div class="campo">
+                <label for="fechaNac">Fecha de nacimiento</label>
+
+                <input type="date" name="fechaNac" id="fechaNac"
+                       value="<%= HtmlUtil.escapar(fechaNac)%>"
+                       required>
+            </div>
+
+            <div class="campo">
+                <label for="apellidoPa">Apellido paterno</label>
+
+                <input type="text" name="apellidoPa" id="apellidoPa"
+                       value="<%= HtmlUtil.escapar(apellidoPa)%>"
+                       maxlength="80" required>
+            </div>
+
+            <div class="campo">
+                <label for="apellidoMa">Apellido materno</label>
+
+                <input type="text" name="apellidoMa" id="apellidoMa"
+                       value="<%= HtmlUtil.escapar(apellidoMa)%>"
+                       maxlength="80" required>
+            </div>
+
+            <div class="campo">
+
+                <label for="idFacultad">Facultad</label>
+
+                <select name="idFacultad" id="idFacultad"
+                        onchange="filtrarEscuelas()" required>
+
+                    <option value="">Seleccione una facultad</option>
+
+                    <% if (facultades != null) {
+
+                            for (Facultad f : facultades) {%>
+
+                    <option value="<%= f.getIdFacultad()%>"
+                            <%= String.valueOf(f.getIdFacultad()).equals(idFacultad)
+                                        ? "selected" : ""%>>
+
+                        <%= HtmlUtil.escapar(f.getNombreFacultad())%>
+
+                    </option>
+
+                    <% }
+
+                            } %>
+
+                </select>
+
+            </div>
+
+            <div class="campo">
+
+                <label for="idEscuela">Escuela profesional</label>
+
+                <select name="idEscuela" id="idEscuela" required>
+
+                    <option value="">Seleccione una escuela</option>
+
+                    <% if (escuelas != null) {
+
+                            for (Escuela es : escuelas) {%>
+
+                    <option value="<%= es.getIdEscuela()%>"
+                            data-facultad="<%= es.getIdFacultad()%>"
+                            <%= String.valueOf(es.getIdEscuela()).equals(idEscuela)
+                                        ? "selected" : ""%>>
+
+                        <%= HtmlUtil.escapar(es.getNombreEscuela())%>
+
+                    </option>
+
+                    <% }
+
+                            }%>
+
+                </select>
+
+            </div>
+
+        </div>
+
+        <div class="acciones">
+
+            <button type="submit" class="btn">
+                <%= actualizar ? "Actualizar estudiante" : "Guardar estudiante"%>
+            </button>
+
+            <a class="btn-secundario"
+               href="${pageContext.request.contextPath}/EstudianteServlet?opcion=1">
+                Cancelar
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+<script>
+
+    function filtrarEscuelas() {
+
+        var facultad = document.getElementById("idFacultad").value;
+        var escuela = document.getElementById("idEscuela");
+
+        for (var i = 1; i < escuela.options.length; i++) {
+
+            var opcion = escuela.options[i];
+
+            if (opcion.dataset.facultad === facultad) {
+
+                opcion.hidden = false;
+                opcion.disabled = false;
+
+            } else {
+
+                opcion.hidden = true;
+                opcion.disabled = true;
+
+                if (opcion.selected) {
+                    escuela.value = "";
+                }
+            }
+        }
+    }
+
+    filtrarEscuelas();
+   
+
+</script>
+
+ <script src="<%= request.getContextPath()%>/js/foto.js?v=1"></script>

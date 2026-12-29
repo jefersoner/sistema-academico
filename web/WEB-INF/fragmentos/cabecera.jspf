@@ -1,0 +1,31 @@
+<%-- any content can be specified here e.g.: --%>
+<%@ page pageEncoding="UTF-8" %>
+
+
+<%
+    String usuarioMenu = (String) session.getAttribute("nombreUsuario");
+
+
+%>
+<header class="cabecera">
+
+    <div class="marca">
+
+        <img src="${pageContext.request.contextPath}/imagenes/logo_unprg.png"
+             alt="Logo UNPRG">
+
+        <div class="nombre-marca">
+            Sistema Académico Pedro Ruiz Gallo
+        </div>
+
+    </div>
+
+    <div class="sesion-usuario">
+
+         <% if (usuarioMenu != null ) {%>
+                <%= util.HtmlUtil.escapar(usuarioMenu) %>
+                <%}%>
+
+    </div>
+
+</header>

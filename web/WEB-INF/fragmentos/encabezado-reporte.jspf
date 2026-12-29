@@ -1,0 +1,23 @@
+<%@page pageEncoding="UTF-8"%>
+<%@page import="java.time.LocalDateTime"%>
+<%@page import="java.time.format.DateTimeFormatter"%>
+
+<%
+    String fechaReporte = LocalDateTime.now()
+            .format(DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm"));
+%>
+
+<img src="<%= request.getContextPath()%>/imagenes/logo_unprg.png"
+     alt="Logo UNPRG">
+
+<h2>
+    Universidad Nacional Pedro Ruiz Gallo
+</h2>
+
+<h3>
+    <%= util.HtmlUtil.escapar(request.getAttribute("titulo"))%>
+</h3>
+
+<p>
+    Fecha de emisión: <%= fechaReporte%>
+</p>
