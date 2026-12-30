@@ -154,13 +154,16 @@
 
             </p>
 
+
+
+
             <% if (total > 0) { %>
 
             <section class="resumen-reporte">
 
                 <h3>Distribución de estudiantes por escuela</h3>
 
-                <table>
+                <table id="tablaResumenEscuelas">
 
                     <thead>
 
@@ -232,11 +235,114 @@
 
             </section>
 
+            <div class="grafico-reporte">
+
+                <h3>Gráfico de estudiantes por escuela</h3>
+
+                <div class="contenedor-grafico">
+                    <canvas id="graficoEscuelas"></canvas>
+                </div>
+
+            </div>
+
             <% }%>
 
         </main>
 
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script>
+
+                document.addEventListener("DOMContentLoaded", function () {
+
+                    const tabla = document.getElementById("tablaResumenEscuelas");
+                    const lienzo = document.getElementById("graficoEscuelas");
+
+                    if (tabla === null || lienzo === null || typeof Chart === "undefined") {
+                        return;
+                    }
+
+                    const filas = tabla.querySelectorAll("tbody tr");
+
+                    const escuelas = [];
+                    const cantidades = [];
+
+                    filas.forEach(function (fila) {
+
+                        if (fila.cells.length >= 2) {
+
+                            escuelas.push(fila.cells[0].textContent.trim());
+
+                            cantidades.push(Number(fila.cells[1].textContent.trim()));
+
+                        }
+
+                    });
+
+                    if (escuelas.length === 0 || cantidades.some(Number.isNaN)) {
+                        return;
+                    }
+
+                    new Chart(lienzo, {
+
+                        type: "bar",
+
+                        data: {
+
+                            labels: escuelas,
+
+                            datasets: [{
+                                    label: "Cantidad de estudiantes",
+                                    data: cantidades,
+                                    backgroundColor: "#354B29",
+                                    borderRadius: 5,
+                                    maxBarThickness: 60
+                                }]
+
+                        },
+
+                        options: {
+
+                            responsive: true,
+
+                            maintainAspectRatio: false,
+
+                            plugins: {
+
+                                legend: {
+                                    display: false
+                                }
+
+                            },
+
+                            scales: {
+
+                                y: {
+                                    beginAtZero: true,
+                                    ticks: {
+                                        precision: 0
+                                    },
+                                    title: {
+                                        display: true,
+                                        text: "Cantidad de estudiantes"
+                                    }
+                                },
+
+                                x: {
+                                    title: {
+                                        display: true,
+                                        text: "Escuela profesional"
+                                    }
+                                }
+
+                            }
+
+                        }
+
+                    });
+
+                });
+
+        </script>
 
     </body>
 
