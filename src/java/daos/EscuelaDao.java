@@ -12,13 +12,12 @@ import java.util.List;
 
 public class EscuelaDao {
 
+// Mapeo de escuela sin nombre de facultad
     private Escuela mapearEscuela(ResultSet rs)
             throws SQLException {
 
         Facultad facultad = new Facultad();
-
         facultad.setIdFacultad(rs.getInt("idfacultad"));
-        facultad.setNombreFacultad(rs.getString("nombre_facultad"));
 
         return new Escuela(
                 rs.getInt("idescuela"),
@@ -26,6 +25,18 @@ public class EscuelaDao {
                 rs.getString("nombre_escuela"),
                 rs.getString("sigla"),
                 rs.getInt("estado"));
+    }
+
+// Mapeo de escuela con información de facultad
+    private Escuela mapearEscuelaVista(ResultSet rs)
+            throws SQLException {
+
+        Escuela es = mapearEscuela(rs);
+
+        es.getFacultad().setNombreFacultad(
+                rs.getString("nombre_facultad"));
+
+        return es;
     }
 
     // Metodos utilizados en Estudiante
@@ -84,7 +95,7 @@ public class EscuelaDao {
             try (ResultSet rs = stmt.executeQuery()) {
 
                 while (rs.next()) {
-                    lista.add(mapearEscuela(rs));
+                    lista.add(mapearEscuelaVista(rs));
                 }
             }
         }
@@ -120,7 +131,7 @@ public class EscuelaDao {
             try (ResultSet rs = stmt.executeQuery()) {
 
                 if (rs.next()) {
-                    return mapearEscuela(rs);
+                    return mapearEscuelaVista(rs);
                 }
             }
         }
