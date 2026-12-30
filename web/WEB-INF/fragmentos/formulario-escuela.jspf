@@ -1,4 +1,39 @@
--escuelña
+<%@page import="util.HtmlUtil"%>
+<%@page import="beans.Escuela"%>
+<%@page import="beans.Facultad"%>
+<%@page import="java.util.List"%>
+<%@page pageEncoding="UTF-8"%>
+
+<%
+    Escuela escuela
+            = (Escuela) request.getAttribute("escuela");
+
+    List<Facultad> facultades
+            = (List<Facultad>) request.getAttribute("facultades");
+
+    String mensaje = (String) request.getAttribute("mensaje");
+
+    String id = "";
+    String nombre = "";
+    String sigla = "";
+    String idFacultad = "";
+
+    if ("POST".equals(request.getMethod())) {
+
+        id = request.getParameter("id");
+        nombre = request.getParameter("nombreEscuela");
+        sigla = request.getParameter("sigla");
+        idFacultad = request.getParameter("idFacultad");
+
+    } else if (escuela != null) {
+
+        id = String.valueOf(escuela.getIdEscuela());
+        nombre = escuela.getNombreEscuela();
+        sigla = escuela.getSigla();
+        idFacultad = String.valueOf(escuela.getFacultad().getIdFacultad());
+
+    }
+%>
 
 <% if (mensaje != null) {%>
 
