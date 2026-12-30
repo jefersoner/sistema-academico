@@ -1,5 +1,5 @@
+<%@page import="dto.EstudianteVista"%>
 <%@page import="util.HtmlUtil"%>
-<%@page import="beans.EstudianteVista"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
 <%

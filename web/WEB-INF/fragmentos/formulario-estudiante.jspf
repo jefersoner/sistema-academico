@@ -261,7 +261,7 @@
                             for (Escuela es : escuelas) {%>
 
                     <option value="<%= es.getIdEscuela()%>"
-                            data-facultad="<%= es.getIdFacultad()%>"
+                            data-facultad="<%= es.getFacultad().getIdFacultad()%>"
                             <%= String.valueOf(es.getIdEscuela()).equals(idEscuela)
                                         ? "selected" : ""%>>
 
