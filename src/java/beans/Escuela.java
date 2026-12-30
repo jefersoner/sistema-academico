@@ -7,8 +7,7 @@ package beans;
 public class Escuela {
 
     private int idEscuela;
-    private int idFacultad;
-    private String nombreFacultad;
+    private Facultad facultad;
     private String nombreEscuela;
     private String sigla;
     private int estado;
@@ -16,20 +15,9 @@ public class Escuela {
     public Escuela() {
     }
 
-    public Escuela(int idEscuela, int idFacultad, String nombreEscuela, String sigla, int estado) {
+    public Escuela(int idEscuela, Facultad facultad, String nombreEscuela, String sigla, int estado) {
         this.idEscuela = idEscuela;
-        this.idFacultad = idFacultad;
-        this.nombreEscuela = nombreEscuela;
-        this.sigla = sigla;
-        this.estado = estado;
-    }
-    
-    
-    
-    public Escuela(int idEscuela, int idFacultad, String nombreFacultad, String nombreEscuela, String sigla, int estado) {
-        this.idEscuela = idEscuela;
-        this.idFacultad = idFacultad;
-        this.nombreFacultad = nombreFacultad;
+        this.facultad = facultad;
         this.nombreEscuela = nombreEscuela;
         this.sigla = sigla;
         this.estado = estado;
@@ -43,20 +31,12 @@ public class Escuela {
         this.idEscuela = idEscuela;
     }
 
-    public int getIdFacultad() {
-        return idFacultad;
+    public Facultad getFacultad() {
+        return facultad;
     }
 
-    public void setIdFacultad(int idFacultad) {
-        this.idFacultad = idFacultad;
-    }
-
-    public String getNombreFacultad() {
-        return nombreFacultad;
-    }
-
-    public void setNombreFacultad(String nombreFacultad) {
-        this.nombreFacultad = nombreFacultad;
+    public void setFacultad(Facultad facultad) {
+        this.facultad = facultad;
     }
 
     public String getNombreEscuela() {
@@ -82,7 +62,5 @@ public class Escuela {
     public void setEstado(int estado) {
         this.estado = estado;
     }
-
-   
 
 }

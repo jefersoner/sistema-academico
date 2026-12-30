@@ -256,39 +256,6 @@ td {
     }
 }
 
-.seccion-grafico {
-    margin-top: 25px;
-    margin-bottom: 25px;
-}
-
-.seccion-grafico h2 {
-    font-size: 18px;
-    margin-bottom: 15px;
-}
-
-.contenedor-grafico {
-    position: relative;
-    width: 100%;
-    max-width: 750px;
-    height: 320px;
-    margin: 0 auto;
-}
-
-@media print {
-
-    .seccion-grafico {
-        break-inside: avoid;
-        page-break-inside: avoid;
-    }
-
-    .contenedor-grafico {
-        max-width: 650px;
-        height: 280px;
-    }
-
-}
-
-
 /* Gráfico estadístico */
 
 .grafico-reporte {

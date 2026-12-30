@@ -1,6 +1,7 @@
 package servlet;
 
 import beans.Escuela;
+import beans.Facultad;
 import daos.EscuelaDao;
 import daos.FacultadDao;
 import jakarta.servlet.ServletException;
@@ -204,8 +205,17 @@ public class EscuelaServlet extends HttpServlet {
 
         try {
 
-            es.setIdFacultad(
-                    Integer.parseInt(request.getParameter("idFacultad")));
+            int idFacultad = Integer.parseInt(
+                    request.getParameter("idFacultad"));
+
+            if (idFacultad <= 0) {
+                throw new NumberFormatException();
+            }
+
+            Facultad facultad = new Facultad();
+            facultad.setIdFacultad(idFacultad);
+
+            es.setFacultad(facultad);
 
         } catch (NumberFormatException e) {
 

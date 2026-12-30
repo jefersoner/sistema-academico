@@ -1,6 +1,6 @@
 package servlet;
 
-import beans.EstudianteVista;
+import dto.EstudianteVista;
 import daos.EstudianteDao;
 
 import jakarta.servlet.ServletException;

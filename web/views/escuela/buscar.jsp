@@ -122,7 +122,7 @@
                                 </td>
 
                                 <td>
-                                    <%= HtmlUtil.escapar(es.getNombreFacultad())%>
+                                    <%= HtmlUtil.escapar(es.getFacultad().getNombreFacultad())%>
                                 </td>
 
                                 <td>

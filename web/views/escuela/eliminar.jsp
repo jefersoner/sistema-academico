@@ -59,7 +59,7 @@
 
                         <p>
                             <strong>Facultad:</strong>
-                            <%= HtmlUtil.escapar(es.getNombreFacultad())%>
+                            <%= HtmlUtil.escapar(es.getFacultad().getNombreFacultad())%>
                         </p>
 
                     </div>

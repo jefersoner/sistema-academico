@@ -1,7 +1,7 @@
 package servlet;
 
 import beans.Estudiante;
-import beans.EstudianteVista;
+import dto.EstudianteVista;
 import daos.EstudianteDao;
 import daos.FacultadDao;
 import daos.EscuelaDao;

@@ -1,6 +1,7 @@
 package daos;
 
 import beans.Escuela;
+import beans.Facultad;
 import config.Conexion;
 import java.sql.CallableStatement;
 import java.sql.Connection;
@@ -14,23 +15,17 @@ public class EscuelaDao {
     private Escuela mapearEscuela(ResultSet rs)
             throws SQLException {
 
+        Facultad facultad = new Facultad();
+
+        facultad.setIdFacultad(rs.getInt("idfacultad"));
+        facultad.setNombreFacultad(rs.getString("nombre_facultad"));
+
         return new Escuela(
                 rs.getInt("idescuela"),
-                rs.getInt("idfacultad"),
+                facultad,
                 rs.getString("nombre_escuela"),
                 rs.getString("sigla"),
                 rs.getInt("estado"));
-    }
-
-    private Escuela mapearEscuelaVista(ResultSet rs)
-            throws SQLException {
-
-        Escuela es = mapearEscuela(rs);
-
-        es.setNombreFacultad(
-                rs.getString("nombre_facultad"));
-
-        return es;
     }
 
     // Metodos utilizados en Estudiante
@@ -89,7 +84,7 @@ public class EscuelaDao {
             try (ResultSet rs = stmt.executeQuery()) {
 
                 while (rs.next()) {
-                    lista.add(mapearEscuelaVista(rs));
+                    lista.add(mapearEscuela(rs));
                 }
             }
         }
@@ -125,7 +120,7 @@ public class EscuelaDao {
             try (ResultSet rs = stmt.executeQuery()) {
 
                 if (rs.next()) {
-                    return mapearEscuelaVista(rs);
+                    return mapearEscuela(rs);
                 }
             }
         }
@@ -140,7 +135,7 @@ public class EscuelaDao {
 
         try (Connection c = Conexion.getConexion(); CallableStatement stmt = c.prepareCall(sql)) {
 
-            stmt.setInt(1, es.getIdFacultad());
+            stmt.setInt(1, es.getFacultad().getIdFacultad());
             stmt.setString(2, es.getNombreEscuela());
             stmt.setString(3, es.getSigla());
 
@@ -158,7 +153,7 @@ public class EscuelaDao {
         try (Connection c = Conexion.getConexion(); CallableStatement stmt = c.prepareCall(sql)) {
 
             stmt.setInt(1, es.getIdEscuela());
-            stmt.setInt(2, es.getIdFacultad());
+            stmt.setInt(2, es.getFacultad().getIdFacultad());
             stmt.setString(3, es.getNombreEscuela());
             stmt.setString(4, es.getSigla());
 

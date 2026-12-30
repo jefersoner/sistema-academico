@@ -1,6 +1,7 @@
+<%@page import="dto.EstudianteVista"%>
 <%@page contentType="text/html" pageEncoding="UTF-8"%>
 
-<%@page import="beans.EstudianteVista"%>
+
 <%@page import="beans.Facultad"%>
 <%@page import="java.util.List"%>
 <%@page import="java.util.Map"%>
@@ -306,6 +307,8 @@
 
                             maintainAspectRatio: false,
 
+                            animation: false,
+                            
                             plugins: {
 
                                 legend: {

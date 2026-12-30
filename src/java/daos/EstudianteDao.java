@@ -1,7 +1,7 @@
 package daos;
 
 import beans.Estudiante;
-import beans.EstudianteVista;
+import dto.EstudianteVista;
 import config.Conexion;
 import java.sql.CallableStatement;
 import java.sql.Connection;
